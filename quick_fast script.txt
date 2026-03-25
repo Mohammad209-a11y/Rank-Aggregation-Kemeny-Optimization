@@ -1,0 +1,135 @@
+#!/usr/bin/env Rscript
+
+library(ConsRank)
+library(RankAggSIgFUR)
+
+prep_for_consrank <- function(dat) {
+  dat <- as.data.frame(dat, check.names = FALSE)
+  obj_names <- as.character(dat[, 1])
+  x <- dat[, -1, drop = FALSE]
+  x[] <- lapply(x, as.numeric)
+  x_t <- t(as.matrix(x))
+  x_t <- as.data.frame(x_t, check.names = FALSE)
+  colnames(x_t) <- obj_names
+  x_t
+}
+
+consensus_to_string <- function(cons, obj_names = NULL) {
+  if (is.null(cons)) return(NA_character_)
+  if (is.vector(cons) && is.character(cons)) return(paste(cons, collapse = " > "))
+  if (is.vector(cons) && is.numeric(cons)) {
+    if (is.null(names(cons))) names(cons) <- obj_names
+    ord <- order(as.numeric(cons), na.last = TRUE)
+    return(paste(names(cons)[ord], collapse = " > "))
+  }
+  if (is.matrix(cons) || is.data.frame(cons)) {
+    out <- character(nrow(cons))
+    for (i in seq_len(nrow(cons))) {
+      rowi <- cons[i, ]
+      if (is.character(rowi)) {
+        out[i] <- paste(rowi, collapse = " > ")
+      } else {
+        nm <- colnames(cons)
+        ord <- order(as.numeric(rowi), na.last = TRUE)
+        out[i] <- paste(nm[ord], collapse = " > ")
+      }
+    }
+    return(paste(out, collapse = " | "))
+  }
+  as.character(cons)
+}
+
+extract_consensus <- function(res) {
+  if (is.list(res) && "Consensus" %in% names(res)) return(res$Consensus)
+  if (is.list(res) && length(res) >= 1) return(res[[1]])
+  NULL
+}
+
+extract_tau <- function(res) {
+  if (is.list(res) && "Tau" %in% names(res)) {
+    val <- suppressWarnings(as.numeric(res$Tau))
+    if (length(val) >= 1) return(val[1])
+  }
+  if (is.list(res) && length(res) >= 2) {
+    val <- suppressWarnings(as.numeric(res[[2]]))
+    if (length(val) >= 1) return(val[1])
+  }
+  NA_real_
+}
+
+extract_eltime <- function(res) {
+  if (is.list(res) && "Eltime" %in% names(res)) {
+    val <- suppressWarnings(as.numeric(res$Eltime))
+    if (length(val) >= 1) return(val[1])
+  }
+  NA_real_
+}
+
+run_one <- function(dat, dat_name, algo) {
+  x <- prep_for_consrank(dat)
+
+  cat("\n========== Starting consrank ", algo, " for ", dat_name, " ==========\n", sep = "")
+
+  res <- tryCatch({
+    consrank(x, algorithm = algo, full = TRUE)
+  }, error = function(e) e)
+
+  if (inherits(res, "error")) {
+    cat("$Consensus\nERROR\n\n$Tau\nNA\n\n$Eltime\nNA\n\n$Message\n")
+    cat(conditionMessage(res), "\n")
+    return(data.frame(
+      Dataset = dat_name,
+      Algorithm = algo,
+      Consensus = "ERROR",
+      Tau = NA_real_,
+      Eltime = NA_real_,
+      stringsAsFactors = FALSE
+    ))
+  }
+
+  cons <- extract_consensus(res)
+  tau <- extract_tau(res)
+  eltime <- extract_eltime(res)
+
+  cat("$Consensus\n")
+  print(cons)
+  cat("\n# Order form:\n")
+  cat(consensus_to_string(cons, colnames(x)), "\n")
+  cat("\n$Tau\n")
+  print(tau)
+  cat("\n$Eltime\n")
+  print(c(elapsed = eltime))
+  cat("\n")
+
+  data.frame(
+    Dataset = dat_name,
+    Algorithm = algo,
+    Consensus = consensus_to_string(cons, colnames(x)),
+    Tau = tau,
+    Eltime = eltime,
+    stringsAsFactors = FALSE
+  )
+}
+
+data(data50x15, package = "RankAggSIgFUR")
+data(data100x15, package = "RankAggSIgFUR")
+data(data240x4, package = "RankAggSIgFUR")
+data(data400x15, package = "RankAggSIgFUR")
+
+sink_file <- "quick_fast_bbstyle_output.txt"
+sink(sink_file)
+
+rows <- list()
+rows[[1]] <- run_one(data50x15,  "data50x15",  "quick")
+rows[[2]] <- run_one(data100x15, "data100x15", "quick")
+rows[[3]] <- run_one(data240x4,  "data240x4",  "quick")
+rows[[4]] <- run_one(data400x15, "data400x15", "quick")
+rows[[5]] <- run_one(data50x15,  "data50x15",  "fast")
+rows[[6]] <- run_one(data100x15, "data100x15", "fast")
+rows[[7]] <- run_one(data240x4,  "data240x4",  "fast")
+rows[[8]] <- run_one(data400x15, "data400x15", "fast")
+
+sink()
+
+summary_df <- do.call(rbind, rows)
+write.csv(summary_df, "quick_fast_bbstyle_summary.csv", row.names = FALSE)

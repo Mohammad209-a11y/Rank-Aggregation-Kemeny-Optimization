@@ -1,0 +1,236 @@
+# FINAL SIgFUR SCRIPT
+# complete rankings only + numeric conversion
+# ==========================================
+
+library(RankAggSIgFUR)
+library(ConsRank)
+
+data(APAFULL)
+data(APAred)
+data(BU)
+data(EMD)
+data(German)
+data(Idea)
+data(sports)
+
+# ------------------------------------------
+# Check whether each row is a complete ranking
+# ------------------------------------------
+is_complete_ranking_matrix <- function(X) {
+  X <- as.matrix(X)
+  n <- ncol(X)
+
+  ok <- apply(X, 1, function(r) {
+    if (any(is.na(r))) return(FALSE)
+    identical(sort(as.numeric(r)), seq_len(n))
+  })
+
+  ok
+}
+
+# ------------------------------------------
+# Keep only complete rankings
+# ------------------------------------------
+keep_complete_rankings <- function(X, wt = NULL) {
+  X <- as.matrix(X)
+  ok <- is_complete_ranking_matrix(X)
+
+  X2 <- X[ok, , drop = FALSE]
+
+  if (is.null(wt)) {
+    wt2 <- NULL
+  } else {
+    wt2 <- wt[ok]
+  }
+
+  list(
+    X = X2,
+    wt = wt2,
+    kept = sum(ok),
+    removed = sum(!ok)
+  )
+}
+
+# ------------------------------------------
+# Force matrix/vector to numeric(double)
+# ------------------------------------------
+to_numeric_matrix <- function(X) {
+  X <- as.matrix(X)
+  X <- apply(X, 2, as.numeric)
+  X <- as.matrix(X)
+  storage.mode(X) <- "double"
+  X
+}
+
+to_numeric_vector <- function(x) {
+  if (is.null(x)) return(NULL)
+  x <- as.numeric(x)
+  storage.mode(x) <- "double"
+  x
+}
+
+# ------------------------------------------
+# Run SIgFUR safely
+# ------------------------------------------
+run_sigfur <- function(X,
+                       dataset_name,
+                       wt = NULL,
+                       filter_complete = FALSE,
+                       subit_len_list_sbi = c(2, 3),
+                       omega_sbi = 10,
+                       subit_len_list_fur = c(2, 3),
+                       search_radius = 1) {
+
+  cat("\n========== Starting sigfur for", dataset_name, "==========\n")
+
+  X <- as.matrix(X)
+
+  if (filter_complete) {
+    prep <- keep_complete_rankings(X, wt)
+    X <- prep$X
+    wt <- prep$wt
+
+    cat("Complete-ranking filter applied.\n")
+    cat("Rows kept   :", prep$kept, "\n")
+    cat("Rows removed:", prep$removed, "\n")
+  }
+
+  if (nrow(X) == 0) {
+    cat("ERROR: No complete rankings available for this dataset.\n")
+    return(invisible(NULL))
+  }
+
+  cat("Input dimension before transpose:", nrow(X), "x", ncol(X), "\n")
+
+  # Convert to numeric(double) BEFORE transpose
+  X_num <- to_numeric_matrix(X)
+  wt_num <- to_numeric_vector(wt)
+
+  # sigfur requires n x k, each column = one ranking
+  input_rkgs <- t(X_num)
+  storage.mode(input_rkgs) <- "double"
+
+  cat("Input dimension for sigfur     :", nrow(input_rkgs), "x", ncol(input_rkgs), "\n")
+  cat("Storage mode of input_rkgs     :", storage.mode(input_rkgs), "\n")
+
+  if (!is.null(wt_num)) {
+    cat("Storage mode of wt             :", storage.mode(wt_num), "\n")
+  }
+
+  ans <- tryCatch({
+
+    tm <- system.time({
+      res <- sigfur(
+        input_rkgs = input_rkgs,
+        subit_len_list_sbi = subit_len_list_sbi,
+        omega_sbi = omega_sbi,
+        subit_len_list_fur = subit_len_list_fur,
+        search_radius = search_radius,
+        wt = wt_num
+      )
+    })
+
+    cat("Names in result object:\n")
+    print(names(res))
+
+    consensus_obj <- NULL
+    tau_obj <- NULL
+    kemeny_obj <- NULL
+
+    if ("ConsensusRanking" %in% names(res)) consensus_obj <- res[["ConsensusRanking"]]
+    if ("tau" %in% names(res))              tau_obj <- res[["tau"]]
+    if ("KemenyDistance" %in% names(res))   kemeny_obj <- res[["KemenyDistance"]]
+
+    if (is.null(consensus_obj) && length(res) >= 1) consensus_obj <- res[[1]]
+    if (is.null(kemeny_obj)    && length(res) >= 2) kemeny_obj    <- res[[2]]
+    if (is.null(tau_obj)       && length(res) >= 3) tau_obj       <- res[[3]]
+
+    cat("\n$Consensus\n")
+    print(consensus_obj)
+
+    cat("\n$Tau\n")
+    print(tau_obj)
+
+    cat("\n$Eltime\n")
+    print(tm["elapsed"])
+
+    cat("\n$KemenyDistance\n")
+    print(kemeny_obj)
+
+    invisible(list(
+      result = res,
+      consensus = consensus_obj,
+      tau = tau_obj,
+      elapsed = tm["elapsed"],
+      kemeny = kemeny_obj
+    ))
+
+  }, error = function(e) {
+    cat("ERROR in", dataset_name, ":\n")
+    cat(conditionMessage(e), "\n")
+    invisible(NULL)
+  })
+
+  return(ans)
+}
+
+# ------------------------------------------
+# Save output
+# ------------------------------------------
+sink_file <- "sigfur_output.txt"
+sink(sink_file, split = TRUE)
+
+# APAFULL -> incomplete, expected to fail after filtering
+out_APAFULL <- run_sigfur(
+  X = APAFULL,
+  dataset_name = "APAFULL",
+  filter_complete = TRUE
+)
+
+# APAred -> complete rankings
+out_APAred <- run_sigfur(
+  X = APAred,
+  dataset_name = "APAred",
+  filter_complete = FALSE
+)
+
+# BU -> complete + weights in col 4
+out_BU <- run_sigfur(
+  X = BU[, -4],
+  dataset_name = "BU",
+  wt = BU[, 4],
+  filter_complete = FALSE
+)
+
+# EMD -> incomplete, expected to fail after filtering
+out_EMD <- run_sigfur(
+  X = EMD[, -16],
+  dataset_name = "EMD",
+  wt = EMD[, 16],
+  filter_complete = TRUE
+)
+
+# German
+out_German <- run_sigfur(
+  X = German,
+  dataset_name = "German",
+  filter_complete = FALSE
+)
+
+# Idea
+out_Idea <- run_sigfur(
+  X = Idea,
+  dataset_name = "Idea",
+  filter_complete = FALSE
+)
+
+# sports
+out_sports <- run_sigfur(
+  X = sports,
+  dataset_name = "sports",
+  filter_complete = FALSE
+)
+
+sink()
+
+cat("\nDone. Output saved to:", sink_file, "\n")

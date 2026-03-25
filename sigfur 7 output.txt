@@ -1,0 +1,133 @@
+Starting REAL SIgFUR runs
+Working directory: C:/Users/USER/Documents 
+Package version: 1.0.0 
+Parameters:
+  subit_len_list_sbi = 2,3 
+  omega_sbi          = 10 
+  subit_len_list_fur = 2,3 
+  search_radius      = 1 
+
+========== Starting sigfur for APAFULL ==========
+$Consensus
+SKIPPED_INCOMPLETE
+
+$Tau
+NA
+
+$Kemeny
+NA
+
+$Eltime
+elapsed 
+     NA 
+
+
+========== Starting sigfur for APAred ==========
+$Consensus
+[1] "A" "E" "B" "D" "C"
+
+# Order form:
+A > B > C > D > E 
+
+$Tau
+[1] 0.06005577
+
+$Kemeny
+[1] 53934
+
+$Eltime
+elapsed 
+   1.61 
+
+
+========== Starting sigfur for BU ==========
+$Consensus
+[1] "a" "b" "c"
+
+# Order form:
+a > b > c 
+
+$Tau
+[1] 0.1118143
+
+$Kemeny
+[1] 2526
+
+$Eltime
+elapsed 
+   0.03 
+
+
+========== Starting sigfur for EMD ==========
+$Consensus
+SKIPPED_INCOMPLETE
+
+$Tau
+NA
+
+$Kemeny
+NA
+
+$Eltime
+elapsed 
+     NA 
+
+
+========== Starting sigfur for German ==========
+$Consensus
+[1] "a" "b" "c" "d"
+
+# Order form:
+a > b > c > d 
+
+$Tau
+[1] 0.1951076
+
+$Kemeny
+[1] 10924
+
+$Eltime
+elapsed 
+   0.34 
+
+
+========== Starting sigfur for Idea ==========
+$Consensus
+[1] "Attention" "Thought"   "Dream"     "Theory"    "Play"     
+
+# Order form:
+Thought > Play > Theory > Dream > Attention 
+
+$Tau
+[1] 0.7836735
+
+$Kemeny
+[1] 212
+
+$Eltime
+elapsed 
+   0.06 
+
+
+========== Starting sigfur for sports ==========
+$Consensus
+[1] "Tennis"     "Swimming"   "Basketball" "Cycling"    "Baseball"  
+[6] "Football"   "Jogging"   
+
+# Order form:
+Baseball > Football > Basketball > Tennis > Cycling > Swimming > Jogging 
+
+$Tau
+[1] 0.1443223
+
+$Kemeny
+[1] 2336
+
+$Eltime
+elapsed 
+   0.14 
+
+
+Saved files:
+ - C:/Users/USER/Documents/sigfur_real_output.txt
+ - C:/Users/USER/Documents/sigfur_real_summary.csv

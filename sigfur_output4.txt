@@ -1,0 +1,213 @@
+
+==============================
+Dataset: data50x15 
+Dims: 50 x 15 
+
+--- SIgFUR ---
+   user  system elapsed 
+   0.59    0.04    0.62 
+$ConsensusRanking
+ [1] "obj42" "obj26" "obj32" "obj17" "obj5"  "obj16" "obj7"  "obj24" "obj15"
+[10] "obj49" "obj35" "obj27" "obj19" "obj40" "obj29" "obj23" "obj20" "obj43"
+[19] "obj33" "obj45" "obj3"  "obj10" "obj18" "obj47" "obj31" "obj1"  "obj38"
+[28] "obj11" "obj37" "obj28" "obj30" "obj9"  "obj25" "obj8"  "obj36" "obj48"
+[37] "obj2"  "obj46" "obj13" "obj14" "obj21" "obj6"  "obj12" "obj39" "obj34"
+[46] "obj22" "obj41" "obj50" "obj4"  "obj44"
+
+$KemenyDistance
+[1] 15220
+
+$tau
+[1] 0.1717007
+
+
+==============================
+Dataset: data100x15 
+Dims: 100 x 15 
+
+--- SIgFUR ---
+   user  system elapsed 
+   3.15    0.26    3.42 
+$ConsensusRanking
+  [1] "obj58"  "obj52"  "obj82"  "obj54"  "obj87"  "obj9"   "obj10"  "obj44" 
+  [9] "obj49"  "obj19"  "obj72"  "obj59"  "obj96"  "obj62"  "obj41"  "obj11" 
+ [17] "obj28"  "obj47"  "obj46"  "obj29"  "obj24"  "obj42"  "obj100" "obj89" 
+ [25] "obj33"  "obj61"  "obj21"  "obj92"  "obj18"  "obj51"  "obj69"  "obj67" 
+ [33] "obj35"  "obj94"  "obj83"  "obj66"  "obj5"   "obj32"  "obj12"  "obj64" 
+ [41] "obj88"  "obj22"  "obj85"  "obj6"   "obj13"  "obj45"  "obj95"  "obj31" 
+ [49] "obj53"  "obj65"  "obj81"  "obj75"  "obj36"  "obj73"  "obj60"  "obj37" 
+ [57] "obj34"  "obj4"   "obj30"  "obj91"  "obj39"  "obj99"  "obj17"  "obj26" 
+ [65] "obj50"  "obj1"   "obj70"  "obj20"  "obj93"  "obj48"  "obj74"  "obj43" 
+ [73] "obj16"  "obj40"  "obj97"  "obj7"   "obj15"  "obj57"  "obj38"  "obj86" 
+ [81] "obj25"  "obj90"  "obj77"  "obj8"   "obj98"  "obj71"  "obj3"   "obj84" 
+ [89] "obj80"  "obj56"  "obj63"  "obj55"  "obj27"  "obj76"  "obj23"  "obj78" 
+ [97] "obj79"  "obj68"  "obj14"  "obj2"  
+
+$KemenyDistance
+[1] 61342
+
+$tau
+[1] 0.1738451
+
+
+==============================
+Dataset: data240x4 
+Dims: 240 x 4 
+
+--- SIgFUR ---
+   user  system elapsed 
+  16.75    0.25   17.00 
+$ConsensusRanking
+  [1] "Paris"                  "London"                 "Stockholm"             
+  [4] "Luxembourg+City"        "Victoria"               "Madrid"                
+  [7] "Washington"             "Berlin"                 "Santiago"              
+ [10] "Road+Town"              "Monaco"                 "Mexico+City"           
+ [13] "West+Island"            "San+JosÃ©"              "Kingston"              
+ [16] "Tokyo"                  "Lima"                   "Stanley"               
+ [19] "Hamilton"               "Amsterdam"              "Rome"                  
+ [22] "Dublin"                 "Vienna"                 "Gibraltar"             
+ [25] "Buenos+Aires"           "Douglas"                "Ankara"                
+ [28] "Bissau"                 "Djibouti"               "George+Town"           
+ [31] "The+Valley"             "Plymouth"               "Singapore"             
+ [34] "San+Juan"               "Beijing"                "Budapest"              
+ [37] "Moscow"                 "BrasÃ­lia"              "Edinburgh"             
+ [40] "San+Salvador"           "San+Marino"             "Athens"                
+ [43] "Ottawa"                 "Panama+City"            "Guatemala+City"        
+ [46] "Brussels"               "Sofia"                  "Manila"                
+ [49] "SÃ£o+TomÃ©"             "Jerusalem"              "Bern"                  
+ [52] "Kabul"                  "Jakarta"                "Kingstown"             
+ [55] "Helsinki"               "St.+Pierre"             "Zagreb"                
+ [58] "Cairo"                  "Kuala+Lumpur"           "Wellington"            
+ [61] "Riga"                   "Taipei"                 "New+Delhi"             
+ [64] "Vatican+City"           "Praia"                  "Seoul"                 
+ [67] "Port+of+Spain"          "Georgetown"             "Canberra"              
+ [70] "St.+John's"             "BogotÃ¡"                "Tallinn"               
+ [73] "Cardiff"                "Havana"                 "Prague"                
+ [76] "Lisbon"                 "Kiev"                   "Bratislava"            
+ [79] "Kuwait+City"            "Ljubljana"              "Sucre"                 
+ [82] "Copenhagen"             "The+Settlement"         "Tirana"                
+ [85] "Brazzaville"            "Warsaw"                 "Dakar"                 
+ [88] "Caracas"                "Oslo"                   "St.+George's"          
+ [91] "Bucharest"              "South+Sandwich+Islands" "ReykjavÃ­k"            
+ [94] "Bangkok"                "Port+Louis"             "La+Paz"                
+ [97] "Montevideo"             "Dili"                   "Abu+Dhabi"             
+[100] "Hanoi"                  "Belfast+"               "Baghdad"               
+[103] "Santo+Domingo"          "Nassau"                 "Tehran"                
+[106] "Kigali"                 "Beirut"                 "AsunciÃ³n"             
+[109] "Quito"                  "Doha"                   "Riyadh"                
+[112] "Nairobi"                "Amman"                  "Basseterre"            
+[115] "Sarajevo"               "Adamstown"              "Tunis"                 
+[118] "Baku"                   "Damascus"               "Minsk"                 
+[121] "Belgrade"               "MalÃ©"                  "Conakry"               
+[124] "Kathmandu+"             "Willemstad"             "Rabat"                 
+[127] "Jamestown"              "Tbilisi"                "Vilnius"               
+[130] "Tripoli"                "Kinshasa"               "Skopje"                
+[133] "Islamabad"              "Libreville"             "Pretoria"              
+[136] "Nicosia"                "Accra"                  "Dhaka"                 
+[139] "Muscat"                 "Ulaanbaatar"            "Luanda"                
+[142] "Monrovia"               "NukuÊ»alofa"            "Managua"               
+[145] "Porto-Novo"             "Bridgetown"             "Khartoum"              
+[148] "Tegucigalpa"            "Chisinau"               "Saipan"                
+[151] "Lusaka"                 "Astana"                 "Phnom+Penh"            
+[154] "Putrajaya"              "Podgorica"              "Pyongyang"             
+[157] "Suva"                   "Tashkent"               "Valletta"              
+[160] "Algiers"                "Moroni"                 "NoumÃ©a"               
+[163] "Harare"                 "Asmara"                 "Kampala"               
+[166] "Mogadishu"              "Pristina"               "Antananarivo"          
+[169] "St.+Peter+Port"         "Addis+Ababa"            "Bangui"                
+[172] "Roseau"                 "SanaÃ¡"                 "Port-au-Prince"        
+[175] "LomÃ©"                  "Bamako"                 "Freetown"              
+[178] "Ramallah"               "Pago+Pago"              "Vaduz"                 
+[181] "Manama"                 "Malabo"                 "YaoundÃ©"              
+[184] "Windhoek"               "Andorra+la+Vella"       "Papeete"               
+[187] "Ouagadougou"            "Vientiane"              "Dodoma"                
+[190] "Apia"                   "Yaren"                  "Gaborone"              
+[193] "Paramaribo"             "Banjul"                 "Bujumbura"             
+[196] "Niamey"                 "Castries"               "Tiraspol"              
+[199] "Nouakchott"             "Bishkek"                "Port+Moresby"          
+[202] "Lilongwe"               "Dushanbe"               "TÃ³rshavn"             
+[205] "Bandar+Seri+Begawan"    "Oranjestad"             "St.+Helier"            
+[208] "Port+Vila"              "Maseru"                 "Maputo"                
+[211] "Yerevan"                "Thimphu"                "Charlotte+Amalie"      
+[214] "Majuro"                 "Yamoussoukro"           "Honiara"               
+[217] "Marigot"                "Nuuk"                   "N'Djamena"             
+[220] "Mbabane"                "Ashgabat"               "South+Tarawa"          
+[223] "Belmopan"               "Funafuti"               "Gustavia"              
+[226] "Alofi"                  "Mamoudzou"              "Palikir"               
+[229] "Naypyidaw"              "Hargeisa"               "Avarua"                
+[232] "Mata-Utu"               "HagÃ¥tÃ±a"              "Cockburn+Town"         
+[235] "Sri+Jayawardenepura"    "Grytviken+"             "LaÃ¢youne+(El+AaiÃºn)" 
+[238] "Episkopi+Cantonment"    "Abuja"                  "Ngerulmud"             
+
+$KemenyDistance
+[1] 29086
+
+$tau
+[1] 0.7464609
+
+
+==============================
+Dataset: data400x15 
+Dims: 400 x 15 
+
+--- SIgFUR ---
+   user  system elapsed 
+ 272.05   48.89  321.55 
+$ConsensusRanking
+  [1] "obj58"  "obj57"  "obj86"  "obj47"  "obj84"  "obj12"  "obj14"  "obj41" 
+  [9] "obj52"  "obj13"  "obj71"  "obj61"  "obj95"  "obj64"  "obj29"  "obj15" 
+ [17] "obj32"  "obj50"  "obj45"  "obj22"  "obj26"  "obj37"  "obj98"  "obj93" 
+ [25] "obj46"  "obj62"  "obj23"  "obj90"  "obj20"  "obj40"  "obj63"  "obj68" 
+ [33] "obj48"  "obj94"  "obj80"  "obj67"  "obj6"   "obj35"  "obj16"  "obj59" 
+ [41] "obj89"  "obj24"  "obj83"  "obj8"   "obj18"  "obj42"  "obj92"  "obj28" 
+ [49] "obj44"  "obj60"  "obj76"  "obj77"  "obj39"  "obj74"  "obj66"  "obj43" 
+ [57] "obj33"  "obj5"   "obj27"  "obj88"  "obj34"  "obj97"  "obj11"  "obj31" 
+ [65] "obj53"  "obj1"   "obj70"  "obj19"  "obj91"  "obj51"  "obj75"  "obj38" 
+ [73] "obj7"   "obj36"  "obj96"  "obj9"   "obj17"  "obj55"  "obj49"  "obj87" 
+ [81] "obj30"  "obj99"  "obj72"  "obj10"  "obj100" "obj73"  "obj3"   "obj81" 
+ [89] "obj85"  "obj54"  "obj56"  "obj65"  "obj21"  "obj78"  "obj25"  "obj79" 
+ [97] "obj82"  "obj69"  "obj4"   "obj2"   "obj158" "obj157" "obj186" "obj147"
+[105] "obj184" "obj112" "obj114" "obj141" "obj152" "obj113" "obj171" "obj161"
+[113] "obj195" "obj164" "obj129" "obj115" "obj132" "obj150" "obj145" "obj122"
+[121] "obj126" "obj137" "obj198" "obj193" "obj146" "obj162" "obj123" "obj190"
+[129] "obj120" "obj140" "obj163" "obj168" "obj148" "obj194" "obj180" "obj167"
+[137] "obj106" "obj135" "obj116" "obj159" "obj189" "obj124" "obj183" "obj108"
+[145] "obj118" "obj142" "obj192" "obj128" "obj144" "obj160" "obj176" "obj177"
+[153] "obj139" "obj174" "obj166" "obj143" "obj133" "obj105" "obj127" "obj188"
+[161] "obj134" "obj197" "obj111" "obj131" "obj153" "obj101" "obj170" "obj119"
+[169] "obj191" "obj151" "obj175" "obj138" "obj107" "obj136" "obj196" "obj109"
+[177] "obj117" "obj155" "obj149" "obj187" "obj130" "obj199" "obj172" "obj110"
+[185] "obj200" "obj173" "obj103" "obj181" "obj185" "obj154" "obj156" "obj165"
+[193] "obj121" "obj178" "obj125" "obj179" "obj182" "obj169" "obj104" "obj102"
+[201] "obj258" "obj257" "obj286" "obj247" "obj284" "obj212" "obj214" "obj241"
+[209] "obj252" "obj213" "obj271" "obj261" "obj295" "obj264" "obj229" "obj215"
+[217] "obj232" "obj250" "obj245" "obj222" "obj226" "obj237" "obj298" "obj293"
+[225] "obj246" "obj262" "obj223" "obj290" "obj220" "obj240" "obj263" "obj268"
+[233] "obj248" "obj294" "obj280" "obj267" "obj206" "obj235" "obj216" "obj259"
+[241] "obj289" "obj224" "obj283" "obj208" "obj218" "obj242" "obj292" "obj228"
+[249] "obj244" "obj260" "obj276" "obj277" "obj239" "obj274" "obj266" "obj243"
+[257] "obj233" "obj205" "obj227" "obj288" "obj234" "obj297" "obj211" "obj231"
+[265] "obj253" "obj201" "obj270" "obj219" "obj291" "obj251" "obj275" "obj238"
+[273] "obj207" "obj236" "obj296" "obj209" "obj217" "obj255" "obj249" "obj287"
+[281] "obj230" "obj299" "obj272" "obj210" "obj300" "obj273" "obj203" "obj281"
+[289] "obj285" "obj254" "obj256" "obj265" "obj221" "obj278" "obj225" "obj279"
+[297] "obj282" "obj269" "obj204" "obj202" "obj358" "obj357" "obj386" "obj347"
+[305] "obj384" "obj312" "obj314" "obj341" "obj352" "obj313" "obj371" "obj361"
+[313] "obj395" "obj364" "obj329" "obj315" "obj332" "obj350" "obj345" "obj322"
+[321] "obj326" "obj337" "obj398" "obj393" "obj346" "obj362" "obj323" "obj390"
+[329] "obj320" "obj340" "obj363" "obj368" "obj348" "obj394" "obj380" "obj367"
+[337] "obj306" "obj335" "obj316" "obj359" "obj389" "obj324" "obj383" "obj308"
+[345] "obj318" "obj342" "obj392" "obj328" "obj344" "obj360" "obj376" "obj377"
+[353] "obj339" "obj374" "obj366" "obj343" "obj333" "obj305" "obj327" "obj388"
+[361] "obj334" "obj397" "obj311" "obj331" "obj353" "obj301" "obj370" "obj319"
+[369] "obj391" "obj351" "obj375" "obj338" "obj307" "obj336" "obj396" "obj309"
+[377] "obj317" "obj355" "obj349" "obj387" "obj330" "obj399" "obj372" "obj310"
+[385] "obj400" "obj373" "obj303" "obj381" "obj385" "obj354" "obj356" "obj365"
+[393] "obj321" "obj378" "obj325" "obj379" "obj382" "obj369" "obj304" "obj302"
+
+$KemenyDistance
+[1] 245504
+
+$tau
+[1] 0.7949006
+

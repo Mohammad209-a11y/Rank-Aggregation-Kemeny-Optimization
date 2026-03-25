@@ -1,0 +1,153 @@
+
+========== Starting consrank for APAFULL ==========
+[1] "round 1"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+$Consensus
+     A B C D E
+[1,] 2 5 1 4 3
+
+$Tau
+[1] 0.02385915
+
+$Eltime
+elapsed 
+  7.854 
+
+
+========== Starting consrank for APAred ==========
+[1] "round 1"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+$Consensus
+     A B C D E
+[1,] 1 5 2 4 3
+
+$Tau
+[1] 0.06005577
+
+$Eltime
+elapsed 
+  2.157 
+
+
+========== Starting consrank for BU ==========
+[1] "round 1"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+$Consensus
+     a b c
+[1,] 1 2 3
+
+$Tau
+[1] 0.1118143
+
+$Eltime
+elapsed 
+  0.003 
+
+
+========== Starting consrank for EMD ==========
+[1] "round 1"
+[1] "evaluating 1 branches"
+[1] "evaluating 2 branches"
+[1] "evaluating 6 branches"
+[1] "evaluating 24 branches"
+[1] "evaluating 93 branches"
+[1] "evaluating 383 branches"
+[1] "evaluating 1408 branches"
+[1] "evaluating 5134 branches"
+[1] "evaluating 16669 branches"
+[1] "evaluating 39290 branches"
+[1] "evaluating 16280 branches"
+[1] "evaluating 901 branches"
+[1] "evaluating 71 branches"
+[1] "evaluating 71 branches"
+[1] "round 2"
+[1] "evaluating 1 branches"
+[1] "evaluating 2 branches"
+[1] "evaluating 6 branches"
+[1] "evaluating 24 branches"
+[1] "evaluating 64 branches"
+[1] "evaluating 277 branches"
+[1] "evaluating 1259 branches"
+[1] "evaluating 4635 branches"
+[1] "evaluating 14283 branches"
+[1] "evaluating 32394 branches"
+[1] "evaluating 12102 branches"
+[1] "evaluating 344 branches"
+[1] "evaluating 17 branches"
+[1] "evaluating 17 branches"
+$Consensus
+     A B C D E  F  G  H I J K  L  M N  O
+[1,] 6 5 9 1 3 12 13 11 7 2 4 10 14 8 15
+[2,] 6 5 9 1 3 12 13 11 7 2 4 10 15 8 14
+
+$Tau
+          [,1]
+[1,] 0.1635204
+[2,] 0.1635204
+
+$Eltime
+elapsed 
+169.565 
+
+
+========== Starting consrank for German ==========
+[1] "round 1"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+$Consensus
+     a b c d
+[1,] 1 2 3 4
+
+$Tau
+[1] 0.1951076
+
+$Eltime
+elapsed 
+  0.484 
+
+
+========== Starting consrank for Idea ==========
+[1] "round 1"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+$Consensus
+     Thought Play Theory Dream Attention
+[1,]       5    1      4     3         2
+
+$Tau
+[1] 0.7836735
+
+$Eltime
+elapsed 
+   0.03 
+
+
+========== Starting consrank for sports ==========
+[1] "round 1"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+[1] "evaluating 1 branches"
+$Consensus
+     Baseball Football Basketball Tennis Cycling Swimming Jogging
+[1,]        4        6          3      5       1        2       7
+
+$Tau
+[1] 0.1443223
+
+$Eltime
+elapsed 
+   0.05 
+
